@@ -21,6 +21,8 @@
       path: ./config/fastfetch/config.jsonc
     ~/.config/fish/config.fish:
       path: ./config/fish/config.fish
+    ~/.config/ghostty/config.ghostty:
+      path: ./config/ghostty/config.ghostty
     ~/.config/karabiner.edn:
       path: ./config/karabiner.edn
     ~/.config/starship.toml:
