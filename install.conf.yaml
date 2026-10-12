@@ -17,6 +17,8 @@
 - link:
     ~/.config/bat:
       path: ./config/bat
+    ~/.config/fastfetch/config.jsonc:
+      path: ./config/fastfetch/config.jsonc
     ~/.config/fish/config.fish:
       path: ./config/fish/config.fish
     ~/.config/karabiner.edn:
