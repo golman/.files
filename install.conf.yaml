@@ -23,6 +23,8 @@
       path: ./config/fish/config.fish
     ~/.config/ghostty/config.ghostty:
       path: ./config/ghostty/config.ghostty
+    ~/.config/lazygit/config.yml:
+      path: ./config/lazygit/config.yml
     ~/.config/karabiner.edn:
       path: ./config/karabiner.edn
     ~/.config/starship.toml:
