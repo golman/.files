@@ -1,10 +1,12 @@
 # 'brew tap'
-tap "buo/cask-upgrade"
-tap "candid82/brew"
-tap "clementtsang/bottom"
-tap "jstkdng/programs"
-tap "teamookla/speedtest"
-tap "yqrashawn/goku"
+tap "buo/cask-upgrade", trusted: true
+tap "candid82/brew", trusted: true
+tap "clementtsang/bottom", trusted: true
+tap "FelixKratz/formulae", trusted: true
+tap "jstkdng/programs", trusted: true
+tap "nikitabobko/tap", trusted: true
+tap "teamookla/speedtest", trusted: true
+tap "yqrashawn/goku", trusted: true
 # 'brew install'
 brew "angband"
 brew "ast-grep"
@@ -35,6 +37,7 @@ brew "gnupg"
 brew "go"
 brew "goreleaser"
 brew "gping"
+brew "helix"
 brew "htop"
 brew "httpie"
 brew "hyperfine"
@@ -46,7 +49,7 @@ brew "lolcat"
 brew "lua"
 brew "luarocks"
 brew "mas"
-brew "mdcat"
+brew "md-tui"
 brew "neovim"
 brew "nethack"
 brew "ninvaders"
@@ -63,6 +66,8 @@ brew "rogue"
 brew "rust"
 brew "screenfetch"
 brew "sevenzip"
+brew "sk"
+brew "sketchybar"
 brew "spotifyd"
 brew "starship"
 brew "teamookla/speedtest/speedtest"
@@ -86,6 +91,7 @@ brew "zenith"
 brew "zoxide"
 brew "zsh"
 # 'brew install --cask'
+cask "aerospace"
 cask "font-cascadia-code"
 cask "font-cascadia-code-pl"
 cask "font-cascadia-mono"
