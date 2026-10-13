@@ -53,13 +53,18 @@
                   ]
           }
 
-          {:des "Map hyper+d to delete, hyper+hjkl to arrows"
+          {:des "Map hyper+d to delete, hyper+ijkl to arrows"
            :rules [
                     [:!!d :delete_forward]
-                    [:!!h :left_arrow]
-                    [:!!j :down_arrow]
-                    [:!!k :up_arrow]
+                    [:!!j :left_arrow]
+                    [:!!k :down_arrow]
+                    [:!!i :up_arrow]
                     [:!!l :right_arrow]
+                    [:!!u :home]
+                    [:!!o :end]
+                    [:!!y :page_up]
+                    [:!!h :page_down]
+                    ;; [:escape :grave_accent_and_tilde]
                   ]
           }
 
@@ -67,8 +72,8 @@
            :rules [
                     [:!Cperiod          [:open-app "System Settings"]]
                     [:!Qperiod          [:open-app "System Settings"]]
-                    [:!Creturn_or_enter [:open-app "WarpPreview"]]
-                    [:!Qreturn_or_enter [:open-app "WarpPreview"]]
+                    ;; [:!Creturn_or_enter [:open-app "Ghostty"]]
+                    ;; [:!Qreturn_or_enter [:open-app "Ghostty"]]
                   ]
           }
 
@@ -93,16 +98,20 @@
            :rules [:launch-mode
                     [:escape          [:open-app  "Activity Monitor"]]
                     [:return_or_enter [:open-app  "Terminal"]]
-                    [:w               [:open-app  "Arc"]]
+                    [:q               [:open-app  "1Password"]]
+                    [:w               [:open-app  "Brave Browser"]]
                     [:e               [:open-app  "Telegram"]]
-                    [:r               [:open-app  "WarpPreview"]]
+                    [:r               [:open-app  "Ghostty"]]
                     [:t               [:open-app  "Finder"]]
+                    [:i               [:open-app  "Island"]]
                     [:o               [:open-app  "OrbStack"]]
                     [:p               [:open-app  "Pixelmator Pro"]]
+                    [:a               [:open-app  "App Store"]]
                     [:s               [:open-app  "Visual Studio Code"]]
                     [:f               [:open-app  "Fork"]]
                     [:g               [:open-app  "Garmin Express"]]
                     [:h               [:open-app  "Home"]]
+                    [:j               [:open-app  "Messages"]]
                     [:k               [:open-app  "Karabiner-Elements"]]
                     [:l               [:open-app  "FindMy"]]
                     [:z               [:open-app  "Steam"]]
@@ -112,7 +121,7 @@
                     [:b               [:open-app  "Safari"]]
                     [:n               [:open-app  "Obsidian"]]
                     [:m               [:open-app  "Mail"]]
-                    [:backslash       [:open-app  "1Password 7"]]
+                    [:backslash       [:open-app  "1Password"]]
                     [:slash           [:open      "/opt/homebrew/bin/goku"]]
                   ]
           }
