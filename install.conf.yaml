@@ -57,4 +57,4 @@
     - description: — install fisher packages
       command: fisher install dimentium/plugin-sudope franciscolourenco/done vitallium/tokyonight-fish
     - description: — set fish shell theme
-      command: fish_config theme save "TokyoNight Night"
+      command: fish_config theme save "TokyoNight Moon"
