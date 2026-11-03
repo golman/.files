@@ -21,6 +21,8 @@
       path: ./config/fastfetch/config.jsonc
     ~/.config/fish/config.fish:
       path: ./config/fish/config.fish
+    ~/.config/fish/themes/TokyoNight.theme:
+      path: ./config/fish/themes/TokyoNight.theme
     ~/.config/ghostty/config.ghostty:
       path: ./config/ghostty/config.ghostty
     ~/.config/lazygit/config.yml:
@@ -54,7 +56,3 @@
       command: bat cache --build
     - description: — install npm packages
       command: npm install --global all-the-package-names license-checker neovim npm-check-updates
-    - description: — install fisher packages
-      command: fisher install dimentium/plugin-sudope franciscolourenco/done vitallium/tokyonight-fish
-    - description: — set fish shell theme
-      command: fish_config theme save "TokyoNight Moon"

@@ -1,3 +1,6 @@
+# fish swaps this to "tokyonight_day" when the terminal uses a light theme
+palette = "tokyonight_moon"
+
 [battery]
 full_symbol = '󰁹 '
 charging_symbol = '󰂄 '
@@ -237,3 +240,24 @@ symbol = " "
 
 [spack]
 symbol = "🅢 "
+
+# TokyoNight Moon (dark) and TokyoNight Day (light)
+[palettes.tokyonight_moon]
+black = "#1e1e2e"
+red = "#ff757f"
+green = "#c3e88d"
+yellow = "#ffc777"
+blue = "#82aaff"
+purple = "#c099ff"
+cyan = "#86e1fc"
+white = "#c8d3f5"
+
+[palettes.tokyonight_day]
+black = "#e1e2e7"
+red = "#f52a65"
+green = "#587539"
+yellow = "#8c6c3e"
+blue = "#2e7de9"
+purple = "#9854f1"
+cyan = "#007197"
+white = "#3760bf"

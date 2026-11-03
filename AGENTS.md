@@ -12,7 +12,7 @@
 
 - Для корневого проекта нет сборки, линта или тестов.
 - Обновить символические ссылки: `./install.sh --only link`.
-- Полная `./install.sh` — полный bootstrap (submodule, Homebrew, `brew bundle`, смена shell, npm, fisher, тема); не является просто перелинковкой.
+- Полная `./install.sh` — полный bootstrap (submodule, Homebrew, `brew bundle`, смена shell, npm); не является просто перелинковкой.
 - После смены темы bat: `bat cache --build`.
 - После изменения `config/karabiner.edn`: `goku`.
 

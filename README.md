@@ -52,26 +52,19 @@ git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:
 git clone https://github.com/agkozak/zsh-z.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-z
 ```
 
-###### plugins for fish
+###### fish
 * [A curation of prompts, plugins, & resources for Fish](https://github.com/jorgebucaran/awsm.fish)
-* [A plugin manager for Fish](https://github.com/jorgebucaran/fisher)
-* [A fish-shell package to automatically receive notifications when long processes finish](https://github.com/franciscolourenco/done)
 * [Make your prompt asynchronous to improve the reactivity](https://github.com/acomagu/fish-async-prompt)
 * [Pure-fish z directory jumping](https://github.com/jethrokuan/z)
 * [Augment your fish command line with fzf key bindings](https://github.com/PatrickF1/fzf.fish)
-* [sudope plugin for Fisher. Quickly put "sudo" in your command](https://github.com/Dimentium/plugin-sudope)
 * [A utility tool powered by fzf for using git interactively](https://github.com/wfxr/forgit)
-* [TokyoNight colors for fish shell](https://github.com/vitallium/tokyonight-fish)
 
-```
-curl -sL https://git.io/fisher | source && fisher install jorgebucaran/fisher
-```
-```
-fisher install franciscolourenco/done acomagu/fish-async-prompt jethrokuan/z PatrickF1/fzf.fish Dimentium/plugin-sudope wfxr/forgit vitallium/tokyonight-fish
-```
-```
-fish_config theme save "TokyoNight Night"
-```
+Command-finished notifications are handled natively by Ghostty
+(`notify-on-command-finish` in `config/ghostty/config.ghostty`); no fish plugin is needed.
+
+The theme is set in `config/fish/config.fish` with `fish_config theme choose TokyoNight`; the
+`config/fish/themes/TokyoNight.theme` file switches between TokyoNight Day and Moon following the
+terminal's light/dark background. The same choice drives `sk` and `starship` colors.
 
 ###### enabling touch id authorization for sudo
 ```bash

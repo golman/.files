@@ -97,11 +97,11 @@
           {:des "Run applications in launch mode"
            :rules [:launch-mode
                     [:escape          [:open-app  "Activity Monitor"]]
-                    [:return_or_enter [:open-app  "Terminal"]]
+                    [:return_or_enter [:open-app  "Ghostty"]]
                     [:q               [:open-app  "1Password"]]
                     [:w               [:open-app  "Brave Browser"]]
                     [:e               [:open-app  "Telegram"]]
-                    [:r               [:open-app  "Ghostty"]]
+                    [:r               [:open-app  "Rex Beta"]]
                     [:t               [:open-app  "Finder"]]
                     [:i               [:open-app  "Island"]]
                     [:o               [:open-app  "OrbStack"]]
