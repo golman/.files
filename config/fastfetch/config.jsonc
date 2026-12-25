@@ -22,7 +22,7 @@
     },
     {
       "type": "host",
-      "format": "{name} [{vendor} {family} {serial} {uuid}]",
+      "format": "{name} [{vendor} {family}]",
       "key": "󰟀",
       "keyColor": "34"
     },

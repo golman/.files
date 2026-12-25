@@ -5,7 +5,7 @@ set -gx LANG en_US.UTF-8
 set -gx GOPATH $HOME/Projects/golang
 
 # Put toolchain dirs before Homebrew; fish_add_path keeps PATH free of duplicates
-fish_add_path --path --move $HOME/.local/bin $GOPATH/bin $HOME/.orbstack/bin $HOME/.lmstudio/bin /opt/homebrew/bin /opt/homebrew/sbin
+fish_add_path --path --move $HOME/.local/bin $GOPATH/bin /opt/homebrew/bin /opt/homebrew/sbin
 
 set -gx MANPAGER "sh -c 'col -bx | bat -l man -p'"
 set -gx LG_CONFIG_FILE "$HOME/.config/lazygit/config.yml"
@@ -58,13 +58,30 @@ __light_dark_colors
 # Esc Esc toggles sudo in front of the command line (or the last command if empty)
 bind escape,escape 'fish_commandline_prepend sudo'
 
-# abbreviations
+# abbreviations (expanded on Space/Enter)
+# updates
+abbr --add bubu 'brew update && brew outdated && brew upgrade && brew cleanup && brew cu -ayf'
 abbr --add tg topgrade
-abbr --add ff fastfetch
-abbr --add ls 'eza --all --long --icons --git'
-abbr --add bubu 'brew update && brew outdated && brew upgrade && brew cleanup'
+
+# system
 abbr --add flushdns 'sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder'
 abbr --add rlp 'rm -rf /private$(getconf DARWIN_USER_DIR)com.apple.dock.launchpad; killall Dock'
+abbr --add rmds 'sudo find / -name .DS_Store -type f -delete'
+
+# tools
+abbr --add ff fastfetch
+abbr --add ls 'eza --all --long --icons --git'
+abbr --add cat bat
+abbr --add df duf
+abbr --add du dust
+abbr --add ps procs
+abbr --add g lazygit
+abbr --add bt btop
+abbr --add yt yt-dlp
+
+# git / fun
+abbr --add rc 'git commit -m (curl -s whatthecommit.com/index.txt)'
+abbr --add aff 'curl -s https://www.affirmations.dev/ | jq -r .affirmation'
 
 # connect to vps
 abbr --add cbs 'ssh 141.144.253.216 -l ubuntu' # server with bazar bot
@@ -92,8 +109,4 @@ function weather
         curl wttr.in/$argv[1]
     end
 end
-
-# Added by LM Studio CLI (lms)
-set -gx PATH $PATH /Users/golman/.lmstudio/bin
-# End of LM Studio CLI section
 
