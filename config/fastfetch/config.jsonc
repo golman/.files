@@ -1,177 +1,356 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
   "display": {
-    "separator": "  \u001b[37m:: "
+    "separator": " : ",
+    "color": {
+      "keys": "blue",
+      "separator": "white"
+    },
+    "duration": {
+      "abbreviation": true
+    },
+    "size": {
+      "binaryPrefix": "iec"
+    },
+    "percent": {
+      "type": ["num", "num-color", "bar"],
+      "color": {
+        "green": "green",
+        "yellow": "yellow",
+        "red": "red"
+      }
+    },
+    "key": {
+      "type": "string",
+      "paddingLeft": 1
+    },
+    "bar": {
+      "width": 10,
+      "char": {
+        "elapsed": "█",
+        "total": "░"
+      }
+    },
+    "temp": {
+      "unit": "C"
+    }
   },
   "modules": [
     {
       "type": "title",
-      "format": "{full-user-name} [{user-name-colored}{at-symbol-colored}{host-name-colored} 󰶅 {home-dir}]",
       "key": "",
-      "keyColor": "34"
+      "format": "{full-user-name} [{user-name-colored}{at-symbol-colored}{host-name-colored} 󰶅 {home-dir}]"
     },
+    "break",
     {
       "type": "custom",
-      "format": "\u001b[37m———————————————————————————————————————"
-    },
-    {
-      "type": "os",
-      "format": "{name} {codename} {version} [{version-id} ({build-id}) {arch})]",
-      "key": "󰨡",
-      "keyColor": "34"
+      "format": "{#90}── {#1;34}Hardware{#0;90} ──────────────────────────────{#}"
     },
     {
       "type": "host",
-      "format": "{name} [{vendor} {family}]",
-      "key": "󰟀",
-      "keyColor": "34"
-    },
-    {
-      "type": "kernel",
-      "format": "{version} [{arch} {page-size}]",
-      "key": "",
-      "keyColor": "34"
-    },
-    {
-      "type": "uptime",
-      "format": "{days} days {hours} hours {minutes} minutes {seconds} seconds {milliseconds} milliseconds [{boot-time}]",
-      "key": "",
-      "keyColor": "34"
-    },
-    {
-      "type": "packages",
-      "key": "󰏖",
-      "keyColor": "34"
-    },
-    {
-      "type": "shell",
-      "format": "{pretty-name} {version} [{exe-path} {pid} {tty}]",
-      "key": "",
-      "keyColor": "34"
-    },
-    {
-      "type": "display",
-      "key": "󰢹",
-      "keyColor": "34"
-    },
-    {
-      "type": "de",
-      "format": "{pretty-name} {version} {process-name}",
-      "key": "󰨇",
-      "keyColor": "34"
-    },
-    {
-      "type": "wm",
-      "format": "{pretty-name} {version} {process-name} {plugin-name} {protocol-name}",
-      "key": "",
-      "keyColor": "34"
-    },
-    {
-      "type": "wmtheme",
-      "key": "󰔎",
-      "keyColor": "34"
-    },
-    {
-      "type": "theme",
-      "key": "",
-      "keyColor": "34"
-    },
-    {
-      "type": "icons",
-      "key": "",
-      "keyColor": "34"
-    },
-    {
-      "type": "font",
-      "key": "󰛖",
-      "keyColor": "34"
-    },
-    {
-      "type": "cursor",
-      "format": "{theme} ({size})",
-      "key": "󰆿",
-      "keyColor": "34"
-    },
-    {
-      "type": "terminal",
-      "key": "",
-      "keyColor": "34"
-    },
-    {
-      "type": "terminalfont",
-      "key": "",
-      "keyColor": "34"
+      "key": "󰌢",
+      "keyColor": "34",
+      "format": "{name} [{vendor} {family} {serial} {uuid}]"
     },
     {
       "type": "cpu",
-      "temp": true,
+      "key": "├ 󰻠",
+      "keyColor": "34",
       "showPeCoreCount": true,
-      "key": "",
+      "temp": true
+    },
+    {
+      "type": "cpucache",
+      "key": "├ 󰌨",
+      "keyColor": "34"
+    },
+    {
+      "type": "cpuusage",
+      "key": "├ 󰊚",
+      "keyColor": "34"
+    },
+    {
+      "type": "loadavg",
+      "key": "├ 󰄪",
+      "keyColor": "34",
+      "format": "1m {loadavg1} · 5m {loadavg2} · 15m {loadavg3}"
+    },
+    {
+      "type": "processes",
+      "key": "├ 󰣖",
       "keyColor": "34"
     },
     {
       "type": "gpu",
-      "temp": true,
-      "key": "󰾲",
+      "key": "├ 󰾲",
+      "keyColor": "34",
+      "temp": true
+    },
+    {
+      "type": "physicalmemory",
+      "key": "├ 󰘚",
       "keyColor": "34"
     },
     {
       "type": "memory",
-      "key": "",
+      "key": "├ 󰍛",
       "keyColor": "34"
     },
     {
       "type": "swap",
-      "key": "󰓡",
+      "key": "├ 󰓡",
+      "keyColor": "34"
+    },
+    {
+      "type": "physicaldisk",
+      "key": "├ 󰋊",
       "keyColor": "34"
     },
     {
       "type": "disk",
-      "format": "{size-used} / {size-total} ({size-percentage}) [{name} ({filesystem})]",
-      "key": "󰋊",
+      "key": "└ 󰉖",
+      "keyColor": "34",
+      "format": "{size-percentage-bar} {size-used} / {size-total} ({size-percentage}) [{name} ({filesystem})]"
+    },
+    {
+      "type": "display",
+      "key": "󰍹",
       "keyColor": "34"
     },
     {
-      "type": "localip",
-      "format": "{ipv4} ({ifname}/{is-default-route}/{mtu})",
-      "key": "",
-      "keyColor": "34"
-    },
-    {
-      "type": "publicip",
-      "key": "󰖟",
-      "keyColor": "34"
-    },
-    {
-      "type": "wifi",
-      "key": "󰖩",
+      "type": "brightness",
+      "key": "└ 󰃟",
       "keyColor": "34"
     },
     {
       "type": "battery",
-      "format": "{capacity} [{status} {technology} {model-name}/{cycle-count}/{manufacture-date}]",
       "key": "󱊢",
-      "keyColor": "34"
+      "keyColor": "34",
+      "format": "{capacity-bar} {capacity} [{status}, {technology} {model-name}, {cycle-count} cycles, {temperature}]",
+      "temp": true
     },
     {
       "type": "poweradapter",
-      "key": "󰟩",
-      "keyColor": "34"
-    },
-    {
-      "type": "locale",
-      "key": "",
-      "keyColor": "34"
-    },
-    {
-      "type": "weather",
-      "key": "󰼲",
+      "key": "└ ",
       "keyColor": "34"
     },
     {
       "type": "custom",
-      "format": "\u001b[37m———————————————————————————————————————"
+      "key": "󰾰",
+      "keyColor": "34",
+      "format": "Devices"
     },
+    {
+      "type": "sound",
+      "key": "├ 󰕾",
+      "keyColor": "34"
+    },
+    {
+      "type": "bluetoothradio",
+      "key": "├ 󰂳",
+      "keyColor": "34"
+    },
+    {
+      "type": "bluetooth",
+      "key": "├ 󰂯",
+      "keyColor": "34"
+    },
+    {
+      "type": "camera",
+      "key": "├ 󰖠",
+      "keyColor": "34"
+    },
+    {
+      "type": "keyboard",
+      "key": "├ 󰌌",
+      "keyColor": "34"
+    },
+    {
+      "type": "gamepad",
+      "key": "├ 󰊗",
+      "keyColor": "34"
+    },
+    {
+      "type": "mouse",
+      "key": "└ 󰍽",
+      "keyColor": "34"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "{#90}── {#1;32}Software{#0;90} ──────────────────────────────{#}"
+    },
+    {
+      "type": "os",
+      "key": "{icon}",
+      "keyColor": "32",
+      "format": "{name} {codename} {version} [{version-id} ({build-id}) {arch}]"
+    },
+    {
+      "type": "kernel",
+      "key": "├ 󰝨",
+      "keyColor": "32",
+      "format": "{version} [{arch} {page-size}]"
+    },
+    {
+      "type": "packages",
+      "key": "├ 󰏖",
+      "keyColor": "32"
+    },
+    {
+      "type": "locale",
+      "key": "├ 󰗊",
+      "keyColor": "32"
+    },
+    {
+      "type": "version",
+      "key": "└ 󰋽",
+      "keyColor": "32"
+    },
+    {
+      "type": "wm",
+      "key": "󱂬",
+      "keyColor": "32",
+      "format": "{pretty-name} {version} {process-name} {plugin-name}{?protocol-name} {protocol-name}{?}"
+    },
+    {
+      "type": "de",
+      "key": "├ 󰨇",
+      "keyColor": "32",
+      "format": "{pretty-name} {version} {process-name}"
+    },
+    {
+      "type": "wmtheme",
+      "key": "├ 󰔎",
+      "keyColor": "32"
+    },
+    {
+      "type": "theme",
+      "key": "├ 󰉼",
+      "keyColor": "32"
+    },
+    {
+      "type": "icons",
+      "key": "├ 󰠲",
+      "keyColor": "32"
+    },
+    {
+      "type": "font",
+      "key": "├ 󰛖",
+      "keyColor": "32"
+    },
+    {
+      "type": "cursor",
+      "key": "└ 󰆿",
+      "keyColor": "32",
+      "format": "{theme} ({size})"
+    },
+    {
+      "type": "terminal",
+      "key": "󰆍",
+      "keyColor": "32"
+    },
+    {
+      "type": "terminalfont",
+      "key": "├ 󰉿",
+      "keyColor": "32"
+    },
+    {
+      "type": "terminaltheme",
+      "key": "├ 󰏘",
+      "keyColor": "32"
+    },
+    {
+      "type": "terminalsize",
+      "key": "├ 󰩨",
+      "keyColor": "32"
+    },
+    {
+      "type": "shell",
+      "key": "├ 󱆃",
+      "keyColor": "32",
+      "format": "{pretty-name} {version} [{exe-path} {pid} {tty}]"
+    },
+    {
+      "type": "editor",
+      "key": "└ 󰏫",
+      "keyColor": "32"
+    },
+    {
+      "type": "player",
+      "key": "󰐍",
+      "keyColor": "32"
+    },
+    {
+      "type": "media",
+      "key": "└ 󰝚",
+      "keyColor": "32"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "{#90}── {#1;36}Network{#0;90} ───────────────────────────────{#}"
+    },
+    {
+      "type": "wifi",
+      "key": "󰖩",
+      "keyColor": "36",
+      "format": "{signal-quality-bar} {ssid} - {protocol} - {band} GHz - {?rx-rate}↓{rx-rate} Mbps - {?}{?tx-rate}↑{tx-rate} Mbps - {?}{security} ({signal-quality})"
+    },
+    {
+      "type": "publicip",
+      "key": "├ 󰖟",
+      "keyColor": "36",
+      "timeout": 2000
+    },
+    {
+      "type": "localip",
+      "key": "└ 󰌗",
+      "keyColor": "36",
+      "format": "{ipv4} ({ifname})"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "{#90}── {#1;31}Uptime / Age / DT{#0;90} ─────────────────────{#}"
+    },
+    {
+      "type": "disk",
+      "key": "󰃫",
+      "keyColor": "31",
+      "format": "{days} days",
+      "folders": "/System/Volumes/Data"
+    },
+    {
+      "type": "uptime",
+      "key": "├ 󰔛",
+      "keyColor": "31",
+      "format": "{days} days {hours} hours {minutes} minutes {seconds} seconds {milliseconds} milliseconds [{boot-time}]"
+    },
+    {
+      "type": "users",
+      "key": "├ 󰭖",
+      "keyColor": "31",
+      "format": "{login-time}"
+    },
+    {
+      "type": "datetime",
+      "key": "└ 󰃰",
+      "keyColor": "31"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "{#90}── {#1;33}Weather{#0;90} ───────────────────────────────{#}"
+    },
+    {
+      "type": "weather",
+      "key": "󰖕",
+      "keyColor": "33",
+      "outputFormat": "%t,+feels+%f,+%C+(%l)",
+      "timeout": 2000
+    },
+    "break",
     {
       "type": "custom",
       "format": "\u001b[90m  \u001b[31m  \u001b[32m  \u001b[33m  \u001b[34m  \u001b[35m  \u001b[36m  \u001b[37m"
