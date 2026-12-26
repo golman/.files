@@ -83,10 +83,6 @@ abbr --add yt yt-dlp
 abbr --add rc 'git commit -m (curl -s whatthecommit.com/index.txt)'
 abbr --add aff 'curl -s https://www.affirmations.dev/ | jq -r .affirmation'
 
-# connect to vps
-abbr --add cbs 'ssh 141.144.253.216 -l ubuntu' # server with bazar bot
-abbr --add cps 'ssh 188.166.43.61 -l golman' # panda's server
-
 # external tools init
 sk --shell fish | source
 zoxide init fish | source
