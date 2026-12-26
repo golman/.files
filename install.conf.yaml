@@ -59,4 +59,4 @@
     - description: — enabling keyboard navigation between all controls
       command: defaults write NSGlobalDomain AppleKeyboardUIMode -int 2
     - description: — setting wallpaper
-      command: osascript -e "tell application \"System Events\" to set picture of every desktop to \"$(pwd)/wallpapers/smoke small.jpg\""
+      command: osascript -e "tell application \"System Events\" to set picture of every desktop to \"$(pwd)/wallpaper.jpg\""

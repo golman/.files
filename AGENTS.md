@@ -9,7 +9,7 @@
 - `install.sh` перед вызовом Dotbot всегда выполняет `git submodule sync` и `git submodule update --init --recursive dotbot`, даже с `--only link`.
 - `defaults:` задаёт `link: {create: true, relink: true}`: существующие симлинки пересоздаются без подтверждения, `force` не требуется.
 - Директория `~/.config/bat` линкуется целиком на `config/bat`: новый файл внутри неё не требует новой записи `link:`.
-- `brewfile`, `icons/`, `nightTab.json` и остальные `wallpapers/` не деплоятся `install.conf.yaml`. Полная `./install.sh` из секции `shell:` (не `--only link`) также задаёт обои (`wallpapers/smoke small.jpg` через `osascript`) и часть macOS-настроек (`defaults` для Dock/Launchpad, `.DS_Store`, клавиатуры); остальные ручные шаги — в `README.md`.
+- `brewfile`, `icons/`, `nightTab.json` и `wallpaper.jpg` не деплоятся `install.conf.yaml` (обои не линкуются, а используются по пути из репозитория). Полная `./install.sh` из секции `shell:` (не `--only link`) также задаёт обои (`wallpaper.jpg` через `osascript`) и часть macOS-настроек (`defaults` для Dock/Launchpad, `.DS_Store`, клавиатуры); остальные ручные шаги — в `README.md`.
 
 ## Команды
 
