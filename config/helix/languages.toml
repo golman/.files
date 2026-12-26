@@ -1,0 +1,108 @@
+# Language servers and formatters come from Homebrew (see brewfile).
+[language-server.fish-lsp]
+command = "fish-lsp"
+args = ["start"]
+
+[language-server.gopls]
+command = "gopls"
+
+[language-server.jdtls]
+command = "jdtls"
+
+[language-server.taplo]
+command = "taplo"
+args = ["lsp", "stdio"]
+
+[language-server.vscode-css-language-server]
+command = "vscode-css-language-server"
+args = ["--stdio"]
+
+[language-server.vscode-html-language-server]
+command = "vscode-html-language-server"
+args = ["--stdio"]
+
+[language-server.vscode-json-language-server]
+command = "vscode-json-language-server"
+args = ["--stdio"]
+
+[language-server.vtsls]
+command = "vtsls"
+args = ["--stdio"]
+config = { vtsls = { autoUseWorkspaceTsdk = true } }
+
+[language-server.yaml-language-server]
+command = "yaml-language-server"
+args = ["--stdio"]
+
+# Pinned to a commit instead of "master", so `hx --grammar fetch` builds the same grammar every time
+[[grammar]]
+name = "gotmpl"
+source = { git = "https://github.com/ngalaiko/tree-sitter-go-template", rev = "aa71f63de226c5592dfbfc1f29949522d7c95fac" }
+
+# Formatters for :format (:fmt); nothing is formatted on save (editor.auto-format in config.toml)
+[[language]]
+name = "css"
+formatter = { command = "prettier", args = ["--parser", "css"] }
+
+[[language]]
+name = "go"
+language-servers = ["gopls"]
+formatter = { command = "gofmt" }
+
+[[language]]
+name = "html"
+# Covers HTML syntax in AEM HTL, not HTL-specific semantics.
+language-servers = ["vscode-html-language-server"]
+formatter = { command = "prettier", args = ["--parser", "html"] }
+
+[[language]]
+name = "java"
+formatter = { command = "google-java-format", args = ["-"] }
+
+[[language]]
+name = "javascript"
+language-servers = ["vtsls"]
+formatter = { command = "prettier", args = ["--parser", "typescript"] }
+
+[[language]]
+name = "json"
+formatter = { command = "prettier", args = ["--parser", "json"] }
+
+[[language]]
+name = "jsx"
+language-servers = ["vtsls"]
+formatter = { command = "prettier", args = ["--parser", "typescript"] }
+
+[[language]]
+name = "lua"
+formatter = { command = "stylua", args = ["-"] }
+
+[[language]]
+name = "markdown"
+formatter = { command = "prettier", args = ["--parser", "markdown"] }
+
+[[language]]
+name = "rust"
+formatter = { command = "rustfmt" }
+
+[[language]]
+name = "toml"
+language-servers = ["taplo"]
+
+[[language]]
+name = "tsx"
+language-servers = ["vtsls"]
+formatter = { command = "prettier", args = ["--parser", "typescript"] }
+
+[[language]]
+name = "typescript"
+language-servers = ["vtsls"]
+formatter = { command = "prettier", args = ["--parser", "typescript"] }
+
+[[language]]
+name = "yaml"
+formatter = { command = "prettier", args = ["--parser", "yaml"] }
+
+[[language]]
+name = "zig"
+formatter = { command = "zig", args = ["fmt", "--stdin"] }

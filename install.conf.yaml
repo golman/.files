@@ -23,6 +23,10 @@
       path: ./config/fish/config.fish
     ~/.config/fish/themes/TokyoNight.theme:
       path: ./config/fish/themes/TokyoNight.theme
+    ~/.config/helix/config.toml:
+      path: ./config/helix/config.toml
+    ~/.config/helix/languages.toml:
+      path: ./config/helix/languages.toml
     ~/.config/lazygit/config.yml:
       path: ./config/lazygit/config.yml
     ~/.config/karabiner.edn:

@@ -4,11 +4,6 @@ powered by [dotbot](https://github.com/anishathalye/dotbot)
 
 clone and run `./install.sh`
 
-install [NvChad](https://nvchad.github.io/)
-```
-git clone https://github.com/NvChad/NvChad ~/.config/nvim --depth 1 && nvim
-```
-
 The theme is set in `config/fish/config.fish` with `fish_config theme choose TokyoNight`; the
 `config/fish/themes/TokyoNight.theme` file switches between TokyoNight Day and Moon following the
 terminal's light/dark background. The same choice drives `sk` and `starship` colors.
