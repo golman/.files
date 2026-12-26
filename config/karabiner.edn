@@ -1,129 +1,188 @@
 {
-  ;; C  | left_command  ;; Q  | right_command
-  ;; T  | left_control  ;; W  | right_control
-  ;; O  | left_option   ;; E  | right_option
-  ;; S  | left_shift    ;; R  | right_shift
-  ;; F  | fn            ;; !! | command + control + optional + shift (hyper)
-  ;; !  | mandatory     ;; #  | optional (single)  ;; ## | optional any
+  ;; Goku (https://github.com/yqrashawn/GokuRakuJoudo) builds ~/.config/karabiner/karabiner.json
+  ;; from this file: run goku, or press tab+/.
+  ;;
+  ;; C  | left_command   ;; Q  | right_command
+  ;; T  | left_control   ;; W  | right_control
+  ;; O  | left_option    ;; E  | right_option
+  ;; S  | left_shift     ;; R  | right_shift
+  ;; F  | fn             ;; P  | caps_lock
+  ;; !! | command + control + option + shift (hyper)
+  ;; !  | mandatory      ;; #  | optional (single)  ;; ## | optional any
 
-  :profiles       {
-                    :Default  {
-                                :default true
-                                :sim     50
-                                :delay   500
-                                :alone   1000
-                                :held    500
-                              }
-                  }
+  ;; goku updates the profile with this name; rename Karabiner's "Default profile" to "Default" once
+  :profiles         {
+                      :Default  {
+                                  :default true
+                                  :sim     50
+                                  :delay   500
+                                  :alone   404
+                                  :held    500
+                                }
+                    }
 
-  :input-sources  {
-                    :en_typo {:input_source_id "org.sil.ukelele.keyboardlayout.t.english–ilyabirmantypography"}
-                    :ru_typo {:input_source_id "org.sil.ukelele.keyboardlayout.t.russian–ilyabirmantypography"}
-                    :en {:input_source_id "^com.apple.keylayout.US$"}
-                    :ru {:input_source_id "^com.apple.keylayout.Russian$"}
-                    :cs {:input_source_id "^com.apple.keylayout.Czech$"}
-                  }
+  :input-sources    {
+                      :en_typo  {:input_source_id "org.sil.ukelele.keyboardlayout.t.english–ilyabirmantypography"}
+                      :ru_typo  {:input_source_id "org.sil.ukelele.keyboardlayout.t.russian–ilyabirmantypography"}
+                      ;; :en {:input_source_id "^com.apple.keylayout.US$"}
+                      ;; :ru {:input_source_id "^com.apple.keylayout.Russian$"}
+                      ;; :cs {:input_source_id "^com.apple.keylayout.Czech$"}
+                    }
 
-  :templates      {
-                    :open       "open \"%s\""
-                    :open-app   "open -a \"%s\""
-                  }
+  :templates        {
+                      :open     "open \"%s\""
+                      :open-app "open -a \"%s\""
+                    }
 
-  :layers         {
-                    :launch-mode    {:key :tab}
-                  }
+  :layers           {
+                      :launch-mode  {:key :tab}
+                    }
 
   :main [
-          {:des "Change input source to English by left_command; Russian by right_command."
-           :rules [
-                    [:left_command    :left_command    nil {:alone {:input :en_typo}}]
-                    [:right_command   :right_command   nil {:alone {:input :ru_typo}}]
-                    [:left_shift      :left_shift      nil {:alone {:input :en_typo}}]
-                    [:right_shift     :right_shift     nil {:alone {:input :ru_typo}}]
-                    [:!Cright_command :!Cright_command nil {:alone {:input :cs}}]
-                    [:!Qleft_command  :!Qleft_command  nil {:alone {:input :cs}}]
-                    [:!Sright_shift   :!Sright_shift   nil {:alone {:input :ru}}]
-                    [:!Rleft_shift    :!Rleft_shift    nil {:alone {:input :en}}]
-                  ]
-          }
+            ;; Modifiers and input sources
+            { :des "Caps Lock: both shift keys together toggle it (caps_lock is optional, as it counts as a modifier while on)"
+              :rules  [
+                        [:!S#Pright_shift {:key :caps_lock :hold_down_ms 200}]
+                        [:!R#Pleft_shift  {:key :caps_lock :hold_down_ms 200}]
+                      ]
+            }
 
-          {:des "Caps Lock to Hyper, alone to Escape"
-           :rules [
-                    [:caps_lock :!CTOleft_shift nil {:alone :escape}]
-                  ]
-          }
+            { :des "Input source: left command/shift alone to English, right command/shift alone to Russian"
+              :rules  [
+                        [:left_command  :left_command   nil {:alone {:input :en_typo}}]
+                        [:right_command :right_command  nil {:alone {:input :ru_typo}}]
+                        [:left_shift    :left_shift     nil {:alone {:input :en_typo}}]
+                        [:right_shift   :right_shift    nil {:alone {:input :ru_typo}}]
+                        ;; [:!Cright_command :!Cright_command nil {:alone {:input :cs}}]
+                        ;; [:!Qleft_command  :!Qleft_command  nil {:alone {:input :cs}}]
+                        ;; [:!Sright_shift   :!Sright_shift   nil {:alone {:input :ru}}]
+                        ;; [:!Rleft_shift    :!Rleft_shift    nil {:alone {:input :en}}]
+                      ]
+            }
 
-          {:des "Map hyper+d to delete, hyper+ijkl to arrows"
-           :rules [
-                    [:!!d :delete_forward]
-                    [:!!j :left_arrow]
-                    [:!!k :down_arrow]
-                    [:!!i :up_arrow]
-                    [:!!l :right_arrow]
-                    [:!!u :home]
-                    [:!!o :end]
-                    [:!!y :page_up]
-                    [:!!h :page_down]
-                    ;; [:escape :grave_accent_and_tilde]
-                  ]
-          }
+            { :des "Hyper: caps lock held, escape alone; held modifiers are kept (shift+caps lock alone is shift+escape)"
+              :rules  [
+                        [:##caps_lock :!CTOleft_shift nil {:alone :escape}]
+                      ]
+            }
 
-          {:des "Run applications"
-           :rules [
-                    [:!Cperiod          [:open-app "System Settings"]]
-                    [:!Qperiod          [:open-app "System Settings"]]
-                    ;; [:!Creturn_or_enter [:open-app "Ghostty"]]
-                    ;; [:!Qreturn_or_enter [:open-app "Ghostty"]]
-                  ]
-          }
+            ;; Hyper keys
+            { :des "Hyper navigation: ijkl arrows, u/o home/end, y/h page up/down, d forward delete"
+              :rules  [
+                        [:!!i :up_arrow]
+                        [:!!j :left_arrow]
+                        [:!!k :down_arrow]
+                        [:!!l :right_arrow]
+                        [:!!u :home]
+                        [:!!o :end]
+                        [:!!y :page_up]
+                        [:!!h :page_down]
+                        [:!!d :delete_forward]
+                      ]
+            }
 
-          {:des "Function keys"
-           :rules [:launch-mode
-                    [:##1          :f1]
-                    [:##2          :f2]
-                    [:##3          :f3]
-                    [:##4          :f4]
-                    [:##5          :f5]
-                    [:##6          :f6]
-                    [:##7          :f7]
-                    [:##8          :f8]
-                    [:##9          :f9]
-                    [:##0          :f10]
-                    [:##hyphen     :f11]
-                    [:##equal_sign :f12]
-                  ]
-          }
+            { :des "Hyper words: n/m to the previous/next word, backspace deletes the word before the cursor"
+              :rules  [
+                        [:!!n                   :!Oleft_arrow]
+                        [:!!m                   :!Oright_arrow]
+                        [:!!delete_or_backspace :!Odelete_or_backspace]
+                      ]
+            }
 
-          {:des "Run applications in launch mode"
-           :rules [:launch-mode
-                    [:escape          [:open-app  "Activity Monitor"]]
-                    [:return_or_enter [:open-app  "Terminal"]]
-                    [:q               [:open-app  "1Password"]]
-                    [:w               [:open-app  "Safari"]]
-                    [:e               [:open-app  "Telegram"]]
-                    [:r               [:open-app  "Rex"]]
-                    [:t               [:open-app  "Finder"]]
-                    [:i               [:open-app  "Island"]]
-                    [:o               [:open-app  "OrbStack"]]
-                    [:p               [:open-app  "Pixelmator Pro"]]
-                    [:a               [:open-app  "App Store"]]
-                    [:s               [:open-app  "Visual Studio Code"]]
-                    [:f               [:open-app  "Freebuff"]]
-                    [:g               [:open-app  "Garmin Express"]]
-                    [:h               [:open-app  "Home"]]
-                    [:j               [:open-app  "Messages"]]
-                    [:k               [:open-app  "Karabiner-Elements"]]
-                    [:l               [:open-app  "FindMy"]]
-                    [:z               [:open-app  "Steam"]]
-                    [:x               [:open-app  "Spotify"]]
-                    [:c               [:open-app  "Calendar"]]
-                    [:v               [:open-app  "Reminders"]]
-                    [:b               [:open-app  "Safari"]]
-                    [:n               [:open-app  "Obsidian"]]
-                    [:m               [:open-app  "Mail"]]
-                    [:backslash       [:open-app  "1Password"]]
-                    [:slash           [:open      "/opt/homebrew/bin/goku"]]
-                  ]
-          }
+            { :des "Hyper tools: s screenshot of an area to the clipboard, v Raycast clipboard history, period Activity Monitor (instead of macOS sysdiagnose on hyper+period)"
+              :rules  [
+                        [:!!s      :!CTS4]
+                        [:!!v      "open raycast://extensions/raycast/clipboard-history/clipboard-history"]
+                        [:!!period [:open-app "Activity Monitor"]]
+                      ]
+            }
+
+            ;; Safety: off for now (holding was inconvenient); uncomment to bring it back
+            ;; { :des "Hold to confirm: command+q/h/m quit, hide and minimize only when held for 0.25s, with a notification while down"
+            ;;   :rules  [
+            ;;             [:!Cq [:noti :hold_cmd_q "\nHold ⌘Q to quit"]     nil {:held    {:key :q :modi :left_command :repeat false}
+            ;;                                                                    :afterup [:noti :hold_cmd_q]
+            ;;                                                                    :params  {:held 250}}]
+            ;;             [:!Ch [:noti :hold_cmd_h "\nHold ⌘H to hide"]     nil {:held    {:key :h :modi :left_command :repeat false}
+            ;;                                                                    :afterup [:noti :hold_cmd_h]
+            ;;                                                                    :params  {:held 250}}]
+            ;;             [:!Cm [:noti :hold_cmd_m "\nHold ⌘M to minimize"] nil {:held    {:key :m :modi :left_command :repeat false}
+            ;;                                                                    :afterup [:noti :hold_cmd_m]
+            ;;                                                                    :params  {:held 250}}]
+            ;;           ]
+            ;; }
+
+            ;; Applications
+            { :des "Run applications: right command+period System Settings, left command+enter Herdr (right command+enter is left to apps)"
+              :rules  [
+                        [:!Qperiod          [:open-app "System Settings"]]
+                        [:!Creturn_or_enter [:open-app "Herdr"]]
+                      ]
+            }
+
+            ;; Launch mode: tab held
+            { :des "Launch mode applications: tab+letter, tab+enter Terminal, tab+/ applies this file with goku"
+              :rules  [:launch-mode
+                        [:return_or_enter [:open-app "Terminal"]]
+                        [:q               [:open-app "1Password"]]
+                        [:w               [:open-app "Safari"]]
+                        [:e               [:open-app "Telegram"]]
+                        [:r               [:open-app "Rex"]]
+                        [:t               [:open-app "Finder"]]
+                        [:i               [:open-app "Island"]]
+                        [:p               [:open-app "Activity Monitor"]]
+                        [:a               [:open-app "App Store"]]
+                        [:s               [:open-app "Visual Studio Code"]]
+                        [:d               [:open-app "Claude"]]
+                        [:f               [:open-app "Freebuff"]]
+                        [:g               [:open-app "Garmin Express"]]
+                        [:h               [:open-app "Home"]]
+                        [:j               [:open-app "Messages"]]
+                        [:k               [:open-app "Karabiner-Elements"]]
+                        [:l               [:open-app "FindMy"]]
+                        [:z               [:open-app "Steam"]]
+                        [:x               [:open-app "Spotify"]]
+                        [:c               [:open-app "Calendar"]]
+                        [:v               [:open-app "Reminders"]]
+                        [:b               [:open-app "Helium"]]
+                        [:n               [:open-app "Notes"]]
+                        [:m               [:open-app "Mail"]]
+                        ;; [:slash           [:open      "/opt/homebrew/bin/goku"]]
+                        ;; goku's exit code is unreliable, so its output decides the notification
+                        [:slash           "case \"$(/opt/homebrew/bin/goku 2>&1)\" in *Failed*|*ERROR*|*Exception*) m='Failed, see goku -l';; *) m='Config applied';; esac; /opt/homebrew/bin/terminal-notifier -title goku -message \"$m\" -group goku"]
+                      ]
+            }
+
+            { :des "Launch mode function keys: tab+1…0, -, = to F1–F12, except tab+4: Raycast when tapped, F4 when held for 0.25s"
+              :rules  [:launch-mode
+                        [:##1           :f1]
+                        [:##2           :f2]
+                        [:##3           :f3]
+                        [:##4           nil nil {:alone  [:open-app "Raycast"]
+                                                 :held   {:key :f4 :repeat false}
+                                                 :params {:alone 250 :held 250}}]
+                        [:##5           :f5]
+                        [:##6           :f6]
+                        [:##7           :f7]
+                        [:##8           :f8]
+                        [:##9           :f9]
+                        [:##0           :f10]
+                        [:##hyphen      :f11]
+                        [:##equal_sign  :f12]
+                      ]
+            }
+
+            { :des "Launch mode media: space play/pause, [ ] previous/next track, ; ' volume, backspace mute, , . brightness"
+              :rules  [:launch-mode
+                        [:spacebar            :play_or_pause]
+                        [:open_bracket        :rewind]
+                        [:close_bracket       :fast_forward]
+                        [:semicolon           :volume_decrement]
+                        [:quote               :volume_increment]
+                        [:delete_or_backspace :mute]
+                        [:comma               :display_brightness_decrement]
+                        [:period              :display_brightness_increment]
+                      ]
+            }
         ]
 }
