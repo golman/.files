@@ -4,6 +4,12 @@ powered by [dotbot](https://github.com/anishathalye/dotbot)
 
 clone and run `./install.sh`
 
+### Homebrew
+
+`./install.sh` runs `brew bundle`. Sign in to the Mac App Store before running it so the `mas` entries can be installed.
+
+`OpenEmu` and `Island` are not managed by Homebrew: the `openemu` cask is disabled because it does not pass the Gatekeeper check, and there is no cask for `Island`. Install them manually.
+
 The theme is set in `config/fish/config.fish` with `fish_config theme choose TokyoNight`; the
 `config/fish/themes/TokyoNight.theme` file switches between TokyoNight Day and Moon following the
 terminal's light/dark background. The same choice drives `sk` and `starship` colors.

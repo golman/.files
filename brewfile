@@ -1,7 +1,7 @@
 # 'brew tap'
 tap "anomalyco/tap", trusted: true
 tap "buo/cask-upgrade", trusted: true
-tap "FelixKratz/formulae", trusted: true
+tap "fujacob/cotabby", trusted: true
 tap "LargeModGames/spotatui", trusted: true
 tap "teamookla/speedtest", trusted: true
 tap "yqrashawn/goku", trusted: true
@@ -22,6 +22,7 @@ brew "fd"
 brew "ffmpeg"
 brew "fish"
 brew "fish-lsp"
+brew "fzf"
 brew "gh"
 brew "git"
 brew "gnupg"
@@ -49,12 +50,12 @@ brew "openconnect"
 brew "poppler"
 brew "prettier"
 brew "procs"
+brew "resvg"
 brew "ripgrep"
 brew "rust"
 brew "rust-analyzer"
 brew "sevenzip"
 brew "sk"
-brew "sketchybar"
 brew "spotatui"
 brew "spotifyd"
 brew "starship"
@@ -77,9 +78,36 @@ brew "zig"
 brew "zls"
 brew "zoxide"
 # 'brew install --cask'
+cask "1password"
 cask "1password-cli"
+cask "bit-slicer"
+cask "caskhub"
+cask "chatgpt"
+cask "claude"
+cask "cotabby"
+cask "cotypist"
 cask "font-jetbrains-mono"
 cask "font-jetbrains-mono-nerd-font"
+cask "freebuff"
+cask "garmin-express"
+cask "helium-browser"
+cask "herdr-app"
 cask "ilya-birman-typography-layout"
+cask "karabiner-elements"
+cask "obsidian"
+cask "pearcleaner"
+cask "raycast"
+cask "rectangle"
+cask "rex-app"
+cask "spotify"
+cask "steam"
+cask "telegram"
+cask "visual-studio-code"
+cask "vorssaint"
+# 'mas'
+mas "PiPifier", id: 1160374471
+mas "uBlock Origin Lite", id: 6745342698
+mas "Vimari", id: 1480933944
+mas "Xcode", id: 497799835
 # 'npm'
 npm "freebuff"
