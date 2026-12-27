@@ -10,9 +10,10 @@ clone and run `./install.sh`
 
 `OpenEmu` and `Island` are not managed by Homebrew: the `openemu` cask is disabled because it does not pass the Gatekeeper check, and there is no cask for `Island`. Install them manually.
 
-The theme is set in `config/fish/config.fish` with `fish_config theme choose TokyoNight`; the
-`config/fish/themes/TokyoNight.theme` file switches between TokyoNight Day and Moon following the
-terminal's light/dark background. The same choice drives `sk` and `starship` colors.
+The theme is TokyoNight: Night for dark appearance and Day for light where an app switches
+automatically — `fish` (`[light]`/`[dark]` in `config/fish/themes/TokyoNight.theme`, selected with
+`fish_config theme choose TokyoNight`), `bat` (`--theme="auto:system"`) and `lazygit`
+(`gui.theme`/`gui.lightTheme`). `starship`, `sk` and `helix` use the Night palette.
 
 ###### enabling touch id authorization for sudo
 `sudo_local` survives macOS updates (Sonoma and later):

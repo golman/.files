@@ -30,30 +30,12 @@ set -g fish_greeting
 # 300ms window so that Esc Esc (sudo prefix) is easy to hit; default is 30ms
 set -g fish_escape_delay_ms 300
 
-# TokyoNight; `choose` (unlike `save`) follows fish_terminal_color_theme, so the
-# [light]/[dark] sections of the theme switch automatically
+# TokyoNight: fish theme switches between Day and Night via fish_terminal_color_theme;
+# sk has no auto switch, so it stays on Night
 if test -f "$__fish_config_dir/themes/TokyoNight.theme"
     fish_config theme choose TokyoNight
 end
-
-# sk and starship follow the same light/dark choice: TokyoNight Day or Moon
-set -g __starship_config_dark $HOME/.config/starship.toml
-set -q STARSHIP_CONFIG; and set -g __starship_config_dark $STARSHIP_CONFIG
-
-function __light_dark_colors --on-variable fish_terminal_color_theme
-    if test "$fish_terminal_color_theme" = light
-        set -gx SKIM_DEFAULT_OPTIONS "--color=fg:#3760bf,bg:#e1e2e7,matched:#3760bf,matched_bg:#b7c1e3,current:#3760bf,current_bg:#c4c8da,current_match:#e1e2e7,current_match_bg:#f52a65,spinner:#587539,info:#9854f1,prompt:#2e7de9,cursor:#f52a65,selected:#b15c00,header:#007197,border:#848cb5"
-        # starship has no light/dark switch, so it gets a copy of its config with the Day palette
-        set -l day $HOME/.cache/starship-tokyonight-day.toml
-        mkdir -p $HOME/.cache
-        string replace 'palette = "tokyonight_moon"' 'palette = "tokyonight_day"' <$__starship_config_dark >$day
-        set -gx STARSHIP_CONFIG $day
-    else
-        set -gx SKIM_DEFAULT_OPTIONS "--color=fg:#cdd6f4,bg:#1e1e2e,matched:#313244,matched_bg:#f2cdcd,current:#cdd6f4,current_bg:#45475a,current_match:#1e1e2e,current_match_bg:#f5e0dc,spinner:#a6e3a1,info:#cba6f7,prompt:#89b4fa,cursor:#f38ba8,selected:#eba0ac,header:#94e2d5,border:#6c7086"
-        set -gx STARSHIP_CONFIG $__starship_config_dark
-    end
-end
-__light_dark_colors
+set -gx SKIM_DEFAULT_OPTIONS "--color=fg:#c0caf5,bg:#1a1b26,matched:#c0caf5,matched_bg:#292e42,current:#c0caf5,current_bg:#283457,current_match:#1a1b26,current_match_bg:#f7768e,spinner:#9ece6a,info:#bb9af7,prompt:#7aa2f7,cursor:#f7768e,selected:#ff9e64,header:#7dcfff,border:#565f89"
 
 # Esc Esc toggles sudo in front of the command line (or the last command if empty)
 bind escape,escape 'fish_commandline_prepend sudo'

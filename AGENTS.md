@@ -20,7 +20,7 @@
 
 ## Неочевидные связи конфигов
 
-- `config/fish/config.fish` вызывает `fish_config theme choose TokyoNight` → `config/fish/themes/TokyoNight.theme` с секциями `[light]`/`[dark]`. В светлой теме fish подменяет точную строку `palette = "tokyonight_moon"` из `~/.config/starship.toml` на `tokyonight_day` в `~/.cache/starship-tokyonight-day.toml` и задаёт `SKIM_DEFAULT_OPTIONS` для `sk`; эта строка в `starship.toml` — якорь подмены, а не просто оформление.
+- Тема TokyoNight задаётся в нескольких местах: палитра `tokyonight` в `config/starship.toml`, `SKIM_DEFAULT_OPTIONS` в `config/fish/config.fish`, `config/fish/themes/TokyoNight.theme` (выбирается через `fish_config theme choose TokyoNight`), `theme = "tokyonight"` в Helix, `config/bat/themes/Tokyonight Night.tmTheme` и `gui.theme` в lazygit. Светлая TokyoNight Day включается автоматически только в fish (`[light]`/`[dark]` в теме), bat (`--theme="auto:system"`, `--theme-dark`/`--theme-light` и `Tokyonight Day.tmTheme`) и lazygit (`gui.lightTheme`); starship, skim и Helix используют только Night.
 - `config/fish/config.fish` до проверки `status is-interactive` выполняется для всех fish, включая `fish -c`; для цвета grep использует `GREP_COLOR`, а не `GREP_COLORS` (BSD grep в macOS).
 
 ## Безопасность, стиль, коммиты

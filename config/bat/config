@@ -2,9 +2,10 @@
 # a command-line option that you want to pass to `bat` by default. You can
 # run `bat --help` to get a list of all possible configuration options.
 
-# Specify desired highlighting theme (e.g. "TwoDark"). Run `bat --list-themes`
-# for a list of all available themes
---theme="Tokyonight Night"
+# Follow macOS light/dark appearance
+--theme="auto:system"
+--theme-dark="Tokyonight Night"
+--theme-light="Tokyonight Day"
 
 # Enable this to use italic text on the terminal. This is not supported on all
 # terminal emulators (like tmux, by default):
