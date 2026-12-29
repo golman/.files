@@ -48,6 +48,8 @@
       command: /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     - description: — installing software
       command: brew bundle
+    - description: — installing native Apple Silicon Steam
+      command: ./scripts/steam-arm64-mac.sh
     - description: — adding fish to the enabled shells
       command: echo $(which fish) | sudo tee -a /etc/shells
     - description: — making fish the default shell

@@ -10,6 +10,16 @@ clone and run `./install.sh`
 
 `OpenEmu` and `Island` are not managed by Homebrew: the `openemu` cask is disabled because it does not pass the Gatekeeper check, and there is no cask for `Island`. Install them manually.
 
+On Apple Silicon, Steam is installed by `scripts/steam-arm64-mac.sh` (vendored from
+[i1rr/steam-arm64-mac](https://github.com/i1rr/steam-arm64-mac), MIT), not by the `steam` cask:
+the official installer still ships an Intel-only bootstrapper and requires Rosetta 2. The script
+downloads the universal bootstrapper from Valve's CDN, verifies it, replaces
+`/Applications/Steam.app`, and opts into the beta channel with the native client. `./install.sh`
+skips it when Steam already has an arm64 slice; quit Steam and run
+`./scripts/steam-arm64-mac.sh --force` to refresh the bootstrapper. If the old cask is still
+installed, run `brew uninstall --cask steam` first so `brew upgrade` does not overwrite the native
+app with the Intel stub.
+
 The theme is TokyoNight: Night for dark appearance and Day for light where an app switches
 automatically — `fish` (`[light]`/`[dark]` in `config/fish/themes/TokyoNight.theme`, selected with
 `fish_config theme choose TokyoNight`), `bat` (`--theme="auto:system"`), `lazygit`
