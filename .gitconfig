@@ -19,3 +19,5 @@
 	date = format:%Y.%m.%d %H:%M:%S
 [blame]
 	date = format:%Y.%m.%d %H:%M:%S
+[init]
+	defaultBranch = master
