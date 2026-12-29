@@ -1,5 +1,7 @@
 # Environment for every fish, including scripts and `fish -c`
-eval (/opt/homebrew/bin/brew shellenv fish)
+if test -x /opt/homebrew/bin/brew
+    eval (/opt/homebrew/bin/brew shellenv fish)
+end
 
 set -gx LANG en_US.UTF-8
 set -gx GOPATH $HOME/Projects/golang
@@ -52,7 +54,7 @@ abbr --add rmds 'sudo find / -name .DS_Store -type f -delete'
 
 # tools
 abbr --add ff fastfetch
-abbr --add ls 'eza --all --long --icons --git'
+abbr --add ls 'eza --all --long --icons --git --time-style="+%Y.%m.%d %H:%M:%S"'
 abbr --add cat bat
 abbr --add df duf
 abbr --add du dust
@@ -66,6 +68,7 @@ abbr --add rc 'git commit -m (curl -s whatthecommit.com/index.txt)'
 abbr --add aff 'curl -s https://www.affirmations.dev/ | jq -r .affirmation'
 
 # external tools init
+carapace _carapace fish | source
 sk --shell fish | source
 zoxide init fish | source
 starship init fish | source

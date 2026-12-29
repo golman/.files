@@ -312,31 +312,31 @@
     "break",
     {
       "type": "custom",
-      "format": "{#90}── {#1;31}Uptime / Age / DT{#0;90} ─────────────────────{#}"
+      "format": "{#90}── {#1;31}Time / Date{#0;90} ───────────────────────────{#}"
     },
     {
-      "type": "disk",
+      "type": "command",
       "key": "󰃫",
       "keyColor": "31",
-      "format": "{days} days",
-      "folders": "/System/Volumes/Data"
+      "text": "stat -f '%SB' -t '%Y.%m.%d %H:%M:%S' /System/Volumes/Data"
     },
     {
-      "type": "uptime",
+      "type": "command",
       "key": "├ 󰔛",
       "keyColor": "31",
-      "format": "{days} days {hours} hours {minutes} minutes {seconds} seconds {milliseconds} milliseconds [{boot-time}]"
+      "text": "date -r \"$(sysctl -n kern.boottime | awk '{print $4}' | tr -d ',')\" '+%Y.%m.%d %H:%M:%S'"
     },
     {
-      "type": "users",
+      "type": "command",
       "key": "├ 󰭖",
       "keyColor": "31",
-      "format": "{login-time}"
+      "text": "t=$(tty 2>/dev/null); t=${t#/dev/}; pid=$(LC_ALL=C who -u 2>/dev/null | awk -v t=\"$t\" '$2==t {print $NF; exit}'); if [ -n \"$pid\" ]; then ts=$(LC_ALL=C ps -o lstart= -p \"$pid\" 2>/dev/null | tr -s ' ' | sed 's/^ //;s/ $//'); LC_ALL=C date -j -f '%a %b %d %T %Y' \"$ts\" '+%Y.%m.%d %H:%M:%S' 2>/dev/null || whoami; else whoami; fi"
     },
     {
       "type": "datetime",
       "key": "└ 󰃰",
-      "keyColor": "31"
+      "keyColor": "31",
+      "format": "{year}.{month-pretty}.{day-pretty} {hour-pretty}:{minute-pretty}:{second-pretty}"
     },
     "break",
     {

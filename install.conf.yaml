@@ -35,6 +35,8 @@
       path: ./config/starship.toml
     ~/.config/topgrade.toml:
       path: ./config/topgrade.toml
+    ~/.config/yazi:
+      path: ./config/yazi
     ~/.gitconfig: .gitconfig
     ~/.vimrc: .vimrc
 
@@ -53,7 +55,7 @@
     - description: — update bat themes
       command: bat cache --build
     - description: — configuring Dock and Launchpad
-      command: defaults write com.apple.Dock autohide-delay -float 13; defaults write com.apple.Dock appswitcher-all-displays -bool true; defaults write com.apple.dock springboard-columns -int 10; defaults write com.apple.dock springboard-rows -int 5; killall Dock
+      command: defaults write com.apple.dock autohide-delay -float 13; defaults write com.apple.dock appswitcher-all-displays -bool true; defaults write com.apple.dock springboard-columns -int 10; defaults write com.apple.dock springboard-rows -int 5; killall Dock
     - description: — disabling .DS_Store on network and USB volumes
       command: defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true; defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
     - description: — enabling keyboard navigation between all controls

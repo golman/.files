@@ -1,4 +1,10 @@
+quitOnTopLevelReturn: true
+git:
+  diffRenderers:
+    - command: delta --{{colorScheme}} --paging=never --syntax-theme='{{if eq .colorScheme "light"}}Tokyonight Day{{else}}Tokyonight Night{{end}}'
 gui:
+  timeFormat: "2006.01.02 15:04:05"
+  shortTimeFormat: "2006.01.02 15:04:05"
   nerdFontsVersion: "3"
   theme:
     activeBorderColor:

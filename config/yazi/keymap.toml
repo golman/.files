@@ -1,0 +1,15 @@
+# Esc closes any open popup first, then quits from the manager
+[mgr]
+prepend_keymap = [
+    { on = "<Esc>", run = "quit", desc = "Quit yazi" },
+]
+
+[help]
+prepend_keymap = [
+    { on = "<Esc>", run = "close", desc = "Close help" },
+]
+
+[input]
+prepend_keymap = [
+    { on = "<Esc>", run = "close", desc = "Cancel input" },
+]

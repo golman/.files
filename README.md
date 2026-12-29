@@ -12,8 +12,10 @@ clone and run `./install.sh`
 
 The theme is TokyoNight: Night for dark appearance and Day for light where an app switches
 automatically — `fish` (`[light]`/`[dark]` in `config/fish/themes/TokyoNight.theme`, selected with
-`fish_config theme choose TokyoNight`), `bat` (`--theme="auto:system"`) and `lazygit`
-(`gui.theme`/`gui.lightTheme`). `starship`, `sk` and `helix` use the Night palette.
+`fish_config theme choose TokyoNight`), `bat` (`--theme="auto:system"`), `lazygit`
+(`gui.theme`/`gui.lightTheme` and its `git.diffRenderers` delta command using `{{colorScheme}}`)
+and `yazi` (`config/yazi/theme.toml` + `tokyonight-night`/`tokyonight-day` flavors).
+`starship`, `sk`, `helix` and `git` diffs (delta) use the Night palette.
 
 ###### enabling touch id authorization for sudo
 `sudo_local` survives macOS updates (Sonoma and later):

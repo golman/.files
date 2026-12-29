@@ -1,0 +1,3 @@
+# Always show modification date and time in the file list
+[mgr]
+linemode = "mtime"

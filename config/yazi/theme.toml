@@ -1,0 +1,4 @@
+# TokyoNight: follow terminal light/dark mode
+[flavor]
+dark = "tokyonight-night"
+light = "tokyonight-day"
