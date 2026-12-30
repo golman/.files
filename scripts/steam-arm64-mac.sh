@@ -27,7 +27,7 @@ fi
 
 # Skip when Steam is already native; --force replaces it with a fresh bootstrapper.
 if [ "${1:-}" != "--force" ] && [ -x /Applications/Steam.app/Contents/MacOS/steam_osx ] &&
-   file /Applications/Steam.app/Contents/MacOS/steam_osx 2>/dev/null | grep -q arm64; then
+   grep -q arm64 < <(file /Applications/Steam.app/Contents/MacOS/steam_osx 2>/dev/null); then
   echo "Steam is already installed with ARM64 support (use --force to replace)."
   exit 0
 fi
@@ -52,7 +52,7 @@ if [ -z "$FILE" ]; then
   echo -e "${RED}Error: Could not parse manifest. Valve may have changed their CDN format.${NC}"
   exit 1
 fi
-if ! echo "$SHA256" | grep -Eq '^[0-9a-fA-F]{64}$'; then
+if ! grep -Eq '^[0-9a-fA-F]{64}$' <<<"$SHA256"; then
   echo -e "${RED}Error: Could not parse the package checksum from Valve's manifest.${NC}"
   exit 1
 fi
@@ -81,7 +81,7 @@ find "$TMP_DIR/Steam.app" -name '._*' -type f -delete
 
 echo -e "${YELLOW}Step 4/5: Verifying ARM64 support...${NC}"
 ARCHS=$(file "$TMP_DIR/Steam.app/Contents/MacOS/steam_osx")
-if ! echo "$ARCHS" | grep -q "arm64"; then
+if ! grep -q "arm64" <<<"$ARCHS"; then
   echo -e "${RED}Error: Downloaded binary does not contain arm64 slice. Aborting.${NC}"
   exit 1
 fi
