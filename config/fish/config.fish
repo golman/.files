@@ -6,6 +6,11 @@ end
 set -gx LANG en_US.UTF-8
 set -gx GOPATH $HOME/Projects/golang
 
+# OpenTUI (OpenCode) does not detect Rex for notifications, but Rex handles OSC 777
+if test "$TERM_PROGRAM" = rex
+    set -gx OPENTUI_NOTIFICATION_PROTOCOL osc777
+end
+
 # Put toolchain dirs before Homebrew; fish_add_path keeps PATH free of duplicates
 fish_add_path --path --move $HOME/.local/bin $GOPATH/bin /opt/homebrew/bin /opt/homebrew/sbin
 
