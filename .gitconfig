@@ -5,6 +5,7 @@
 	helper = osxkeychain
 [core]
 	pager = delta
+	editor = hx
 [interactive]
 	diffFilter = delta --color-only
 [delta]
@@ -13,6 +14,14 @@
 	syntax-theme = Tokyonight Night
 [merge]
 	conflictstyle = zdiff3
+[pull]
+	rebase = true
+[push]
+	autoSetupRemote = true
+[fetch]
+	prune = true
+[rebase]
+	autoStash = true
 [diff]
 	colorMoved = default
 [log]
