@@ -31,6 +31,8 @@
       path: ./config/lazygit/config.yml
     ~/.config/karabiner.edn:
       path: ./config/karabiner.edn
+    ~/.config/opencode/cli.json:
+      path: ./config/opencode/cli.json
     ~/.config/starship.toml:
       path: ./config/starship.toml
     ~/.config/topgrade.toml:
