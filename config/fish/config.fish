@@ -12,7 +12,7 @@ if test "$TERM_PROGRAM" = rex
 end
 
 # Put toolchain dirs before Homebrew; fish_add_path keeps PATH free of duplicates
-fish_add_path --path --move $HOME/.local/bin $GOPATH/bin /opt/homebrew/bin /opt/homebrew/sbin
+fish_add_path --path --move $HOME/.local/bin $HOME/.cargo/bin $GOPATH/bin /opt/homebrew/bin /opt/homebrew/sbin
 
 set -gx MANPAGER "sh -c 'col -bx | bat -l man -p'"
 set -gx LG_CONFIG_FILE "$HOME/.config/lazygit/config.yml"
