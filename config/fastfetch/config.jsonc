@@ -301,7 +301,7 @@
       "type": "publicip",
       "key": "├ 󰖟",
       "keyColor": "36",
-      "timeout": 2000
+      "timeout": 3000
     },
     {
       "type": "localip",
@@ -318,25 +318,31 @@
       "type": "command",
       "key": "󰃫",
       "keyColor": "31",
-      "text": "stat -f '%SB' -t '%Y.%m.%d %H:%M:%S' /System/Volumes/Data"
+      "text": "stat -f '%SB' -t '%Y.%m.%d %H:%M:%S' /System/Volumes/VM"
+    },
+    {
+      "type": "command",
+      "key": "├ 󰑓",
+      "keyColor": "31",
+      "text": "stat -f '%SB' -t '%Y.%m.%d %H:%M:%S' /"
     },
     {
       "type": "command",
       "key": "├ 󰔛",
       "keyColor": "31",
-      "text": "date -r \"$(sysctl -n kern.boottime | awk '{print $4}' | tr -d ',')\" '+%Y.%m.%d %H:%M:%S'"
+      "text": "boot=$(sysctl -n kern.boottime | awk '{print $4}' | tr -d ','); now=$(date +%s); diff=$((now-boot)); d=$((diff/86400)); h=$(((diff%86400)/3600)); m=$(((diff%3600)/60)); printf '%dd %dh %dm (boot %s)' \"$d\" \"$h\" \"$m\" \"$(date -r \"$boot\" '+%Y.%m.%d %H:%M:%S')\""
     },
     {
       "type": "command",
       "key": "├ 󰭖",
       "keyColor": "31",
-      "text": "t=$(tty 2>/dev/null); t=${t#/dev/}; pid=$(LC_ALL=C who -u 2>/dev/null | awk -v t=\"$t\" '$2==t {print $NF; exit}'); if [ -n \"$pid\" ]; then ts=$(LC_ALL=C ps -o lstart= -p \"$pid\" 2>/dev/null | tr -s ' ' | sed 's/^ //;s/ $//'); LC_ALL=C date -j -f '%a %b %d %T %Y' \"$ts\" '+%Y.%m.%d %H:%M:%S' 2>/dev/null || whoami; else whoami; fi"
+      "text": "stat -f '%SB' -t '%Y.%m.%d %H:%M:%S' /Users/$USER/Library/Preferences/com.apple.loginwindow.plist 2>/dev/null || echo \"$USER\""
     },
     {
       "type": "datetime",
       "key": "└ 󰃰",
       "keyColor": "31",
-      "format": "{year}.{month-pretty}.{day-pretty} {hour-pretty}:{minute-pretty}:{second-pretty}"
+      "format": "{year}.{month-pretty}.{day-pretty} {hour-pretty}:{minute-pretty}:{second-pretty} · {weekday-short} · {timezone-name}"
     },
     "break",
     {
@@ -348,7 +354,7 @@
       "key": "󰖕",
       "keyColor": "33",
       "outputFormat": "%t,+feels+%f,+%C+(%l)",
-      "timeout": 2000
+      "timeout": 3000
     },
     "break",
     {
