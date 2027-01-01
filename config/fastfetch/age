@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+import sys
+from datetime import datetime, timedelta
+
+
+def elapsed(then: datetime, now: datetime) -> str:
+    if then > now:
+        return "0m"
+
+    years = now.year - then.year
+    months = now.month - then.month
+    days = now.day - then.day
+
+    if (now.hour, now.minute, now.second) < (then.hour, then.minute, then.second):
+        days -= 1
+
+    if days < 0:
+        previous_month = now.replace(day=1) - timedelta(days=1)
+        days += previous_month.day
+        months -= 1
+
+    if months < 0:
+        months += 12
+        years -= 1
+
+    if years > 0:
+        return f"{years}y {months}mo {days}d"
+
+    delta = now - then
+    total_minutes = int(delta.total_seconds() // 60)
+    d, rem = divmod(total_minutes, 24 * 60)
+    h, m = divmod(rem, 60)
+    return f"{d}d {h}h {m}m"
+
+
+def main() -> None:
+    if len(sys.argv) not in (2, 3):
+        raise SystemExit("usage: age <epoch-seconds> [label]")
+    then = datetime.fromtimestamp(float(sys.argv[1]))
+    now = datetime.now()
+    line = f"{then.strftime('%Y.%m.%d %H:%M:%S')} ({elapsed(then, now)})"
+    if len(sys.argv) == 3:
+        line = f"{line} · {sys.argv[2]}"
+    print(line)
+
+
+if __name__ == "__main__":
+    main()

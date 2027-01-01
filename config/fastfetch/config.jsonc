@@ -318,31 +318,31 @@
       "type": "command",
       "key": "󰃫",
       "keyColor": "31",
-      "text": "stat -f '%SB' -t '%Y.%m.%d %H:%M:%S' /System/Volumes/VM"
+      "text": "~/.config/fastfetch/age \"$(stat -f '%B' /System/Volumes/VM)\" install"
     },
     {
       "type": "command",
       "key": "├ 󰑓",
       "keyColor": "31",
-      "text": "stat -f '%SB' -t '%Y.%m.%d %H:%M:%S' /"
+      "text": "~/.config/fastfetch/age \"$(stat -f '%B' /)\" update"
     },
     {
       "type": "command",
       "key": "├ 󰔛",
       "keyColor": "31",
-      "text": "boot=$(sysctl -n kern.boottime | awk '{print $4}' | tr -d ','); now=$(date +%s); diff=$((now-boot)); d=$((diff/86400)); h=$(((diff%86400)/3600)); m=$(((diff%3600)/60)); printf '%dd %dh %dm (boot %s)' \"$d\" \"$h\" \"$m\" \"$(date -r \"$boot\" '+%Y.%m.%d %H:%M:%S')\""
+      "text": "~/.config/fastfetch/age \"$(sysctl -n kern.boottime | awk '{print $4}' | tr -d ',')\" boot"
     },
     {
       "type": "command",
       "key": "├ 󰭖",
       "keyColor": "31",
-      "text": "stat -f '%SB' -t '%Y.%m.%d %H:%M:%S' /Users/$USER/Library/Preferences/com.apple.loginwindow.plist 2>/dev/null || echo \"$USER\""
+      "text": "ts=$(stat -f '%B' /Users/$USER/Library/Preferences/com.apple.loginwindow.plist 2>/dev/null); if [ -n \"$ts\" ]; then ~/.config/fastfetch/age \"$ts\" login; else echo \"$USER\"; fi"
     },
     {
       "type": "datetime",
       "key": "└ 󰃰",
       "keyColor": "31",
-      "format": "{year}.{month-pretty}.{day-pretty} {hour-pretty}:{minute-pretty}:{second-pretty} · {weekday-short} · {timezone-name}"
+      "format": "{year}.{month-pretty}.{day-pretty} {hour-pretty}:{minute-pretty}:{second-pretty} · {weekday-short} · {timezone-name} · now"
     },
     "break",
     {
